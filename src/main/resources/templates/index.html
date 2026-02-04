@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Complaint Tracking System Update</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>Complaint Tracking System</h1>
+
+<form method="post" action="/submit">
+    <input type="text" name="title" placeholder="Complaint Title" required>
+    <textarea name="description" placeholder="Complaint Description" required></textarea>
+    <button type="submit">Submit Complaint</button>
+</form>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Status</th>
+    </tr>
+
+    <tr th:each="c : ${complaints}">
+        <td th:text="${c.id}"></td>
+        <td th:text="${c.title}"></td>
+        <td th:text="${c.description}"></td>
+        <td th:text="${c.status}"></td>
+    </tr>
+</table>
+
+</body>
+</html>
